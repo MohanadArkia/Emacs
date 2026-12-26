@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; base16-da-one-black-theme.el -- A base16 colorscheme
 
 ;;; Commentary:

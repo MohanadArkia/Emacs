@@ -1,3 +1,4 @@
+; -*- lexical-binding: t; -*-
 (setq inhibit-startup-screen t)
 
 (tool-bar-mode 0)
@@ -6,8 +7,9 @@
 
 (global-display-line-numbers-mode)
 
+; sudo pacman -S ttf-cascadia-code
 (add-to-list 'default-frame-alist `(font . "Cascadia Code-15"))
-
+ 
 (fido-mode 1)
 (setq make-backup-files nil)
 (setq auto-save-default nil)
@@ -30,3 +32,22 @@
 ; Enable function signature in C (Clang is required to be installed on the system)
 (add-hook 'c-mode-hook #'eglot-ensure)
 ;(setq eldoc-echo-area-use-multiline-p t)
+
+
+; java script
+(use-package frontside-javascript
+  :ensure t
+  :config
+  (frontside-javascript))
+
+; prettier formatter
+; sudo pacman -S prettier
+(use-package prettier-js
+  :ensure t
+  :hook ((js-mode . prettier-js-mode)
+         (js-ts-mode . prettier-js-mode)
+         (typescript-ts-mode . prettier-js-mode)
+         (tsx-ts-mode . prettier-js-mode)))
+
+; prettier keybind
+(global-set-key (kbd "C-c p") #'prettier-js-prettify)

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; base16-theme.el --- A set of base16 themes for your favorite editor
 
 ;; Author: Kaleb Elwert <belak@coded.io>
